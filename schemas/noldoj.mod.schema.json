@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NoldOJ Mod Manifest (noldoj.mod.json)",
+  "type": "object",
+  "required": ["modId", "version"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1,
+      "default": 1,
+      "description": "清单架构版本，当前固定为 1"
+    },
+    "modId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,31}$",
+      "description": "全局唯一 Mod 标识（即独立命名空间），2-32 位小写字母、数字和下划线"
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,31}$",
+      "description": "独立命名空间，必须与 modId 完全一致"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Mod 显示名称"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+([-.][a-zA-Z0-9.]+)?$",
+      "description": "语义化版本号（如 1.0.0）"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Mod 功能简介"
+    },
+    "authors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "作者列表"
+    },
+    "license": {
+      "type": "string",
+      "default": "MIT",
+      "description": "开源协议"
+    },
+    "noldojVersion": {
+      "type": "string",
+      "default": ">=2.0.0",
+      "description": "兼容的 NoldOJ 版本范围（如 >=2.0.0）"
+    },
+    "entry": {
+      "type": "string",
+      "default": "backend/index.js",
+      "description": "后端入口 JS 文件相对路径"
+    },
+    "frontendDir": {
+      "type": "string",
+      "default": "frontend",
+      "description": "前端页面与静态资源目录相对路径"
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "NeoForge 风格 Mod 依赖声明",
+      "items": {
+        "type": "object",
+        "required": ["modId"],
+        "properties": {
+          "modId": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,31}$" },
+          "versionRange": { "type": "string", "default": "*" },
+          "mandatory": { "type": "boolean", "default": true },
+          "ordering": { "type": "string", "enum": ["BEFORE", "AFTER", "NONE"], "default": "AFTER" }
+        }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "description": "Mod 命名空间细粒度权限（自动注册为 mod:<modId>:<action>）",
+      "items": {
+        "type": "object",
+        "required": ["action", "name"],
+        "properties": {
+          "action": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,47}$" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "defaultPresets": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["user", "teacher", "admin", "su"] }
+          }
+        }
+      }
+    },
+    "navItems": {
+      "type": "array",
+      "description": "顶部导航栏入口声明（目标固定位于 /mods/<modId>/<page>）",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "page"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_-]{1,32}$" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "page": { "type": "string" },
+          "order": { "type": "integer", "default": 100 },
+          "requiresAuth": { "type": "boolean", "default": false },
+          "permission": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "description": "前端页面声明",
+      "items": {
+        "type": "object",
+        "required": ["id", "path"],
+        "properties": {
+          "id": { "type": "string" },
+          "path": { "type": "string" },
+          "title": { "type": "string" }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "description": "SQLite 命名空间表声明（物理表名为 mod_<modId>_<name>）",
+      "items": {
+        "type": "object",
+        "required": ["name", "columns"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$" },
+          "columns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "type"],
+              "properties": {
+                "name": { "type": "string", "pattern": "^[a-zA-Z_][a-zA-Z0-9_]{0,63}$" },
+                "type": { "type": "string" }
+              }
+            }
+          },
+          "indexes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["columns"],
+              "properties": {
+                "name": { "type": "string" },
+                "columns": { "type": "array", "items": { "type": "string" } },
+                "unique": { "type": "boolean", "default": false }
+              }
+            }
+          }
+        }
+      }
+    },
+    "defaultConfig": {
+      "type": "object",
+      "description": "Mod 默认配置 JSON"
+    }
+  }
+}

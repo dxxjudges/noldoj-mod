@@ -1,0 +1,85 @@
+{
+  "NoldOJ Mod Entry (NeoForge DeferredRegister)": {
+    "prefix": "noldoj-mod-init",
+    "description": "创建标准 NeoForge 风格的 NoldOJ Mod 后端入口",
+    "body": [
+      "'use strict';",
+      "",
+      "module.exports = function initMod(mod) {",
+      "  const routes = mod.createDeferredRegister('routes');",
+      "  const hooks = mod.createDeferredRegister('hooks');",
+      "  const tbl = mod.db.tableName('${1:items}');",
+      "",
+      "  routes.register('${2:list}', {",
+      "    method: 'GET',",
+      "    path: '/${1:items}',",
+      "    auth: 'optional',",
+      "    handler: (req, res) => {",
+      "      const rows = mod.db.prepare(`SELECT * FROM ${tbl} ORDER BY id DESC LIMIT 50`).all();",
+      "      res.json({ namespace: mod.namespace, items: rows });",
+      "    }",
+      "  });",
+      "",
+      "  hooks.register('${3:on_judge}', {",
+      "    event: mod.CORE_EVENTS.JUDGE_AFTER_FINISH,",
+      "    priority: 'NORMAL',",
+      "    handler: (event) => {",
+      "      mod.logger.info(`Submission #${event.submissionId}: ${event.status}`);",
+      "    }",
+      "  });",
+      "};"
+    ]
+  },
+  "NoldOJ Mod Route": {
+    "prefix": "noldoj-route",
+    "description": "通过 DeferredRegister 注册命名空间后端接口",
+    "body": [
+      "routes.register('${1:route_name}', {",
+      "  method: '${2|GET,POST,PUT,DELETE,PATCH|}',",
+      "  path: '/${3:endpoint}',",
+      "  auth: '${4|optional,required,none|}',",
+      "  handler: (req, res) => {",
+      "    $0",
+      "    res.json({ ok: true, namespace: mod.namespace });",
+      "  }",
+      "});"
+    ]
+  },
+  "NoldOJ Mod EventBus Hook": {
+    "prefix": "noldoj-hook",
+    "description": "订阅 NoldOJ 核心 EventBus 事件钩子",
+    "body": [
+      "hooks.register('${1:hook_name}', {",
+      "  event: mod.CORE_EVENTS.${2|JUDGE_AFTER_FINISH,SUBMISSION_BEFORE_CREATE,SUBMISSION_AFTER_CREATE,USER_BEFORE_LOGIN,USER_AFTER_LOGIN,USER_AFTER_REGISTER,PROBLEM_AFTER_CREATE,CONTEST_AFTER_CREATE,DISCUSSION_BEFORE_CREATE|},",
+      "  priority: '${3|NORMAL,HIGHEST,HIGH,LOW,LOWEST|}',",
+      "  handler: (event) => {",
+      "    $0",
+      "  }",
+      "});"
+    ]
+  },
+  "NoldOJ Mod Scoped Table": {
+    "prefix": "noldoj-table",
+    "description": "通过 DeferredRegister 声明命名空间隔离的 SQLite 数据表",
+    "body": [
+      "tables.register('${1:records}', {",
+      "  columns: [",
+      "    { name: 'id', type: 'INTEGER PRIMARY KEY AUTOINCREMENT' },",
+      "    { name: '${2:title}', type: 'TEXT NOT NULL' },",
+      "    { name: 'created_at', type: \"TEXT DEFAULT (datetime('now'))\" }",
+      "  ]",
+      "});"
+    ]
+  },
+  "NoldOJ Mod Permission": {
+    "prefix": "noldoj-permission",
+    "description": "注册命名空间细粒度权限 (mod:<modId>:<action>)",
+    "body": [
+      "mod.permissions.register('${1:manage}', {",
+      "  name: '${2:模组管理权限}',",
+      "  description: '${3:允许管理本模组数据}',",
+      "  defaultPresets: ['admin', 'su']",
+      "});"
+    ]
+  }
+}

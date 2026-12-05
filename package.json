@@ -1,0 +1,92 @@
+{
+  "name": "noldoj-mod-dev",
+  "displayName": "NoldOJ Mod Dev",
+  "description": "VSCode 扩展：NoldOJ 内置 Mod（NeoForge 风格 + 独立命名空间）脚手架、JSON Schema 校验、事件补全、跨命名空间 SQL 诊断、打包 .nmod 与一键热部署",
+  "version": "1.0.0",
+  "publisher": "dxxjudges",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dxxjudges/noldoj-mod.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=20.0.0"
+  },
+  "categories": [
+    "Snippets",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "noldoj",
+    "mod",
+    "neoforge",
+    "online-judge"
+  ],
+  "activationEvents": [
+    "workspaceContains:noldoj.mod.json",
+    "workspaceContains:META-INF/noldoj.mods.toml",
+    "onCommand:noldojMod.createMod",
+    "onCommand:noldojMod.validateMod",
+    "onCommand:noldojMod.packageMod",
+    "onCommand:noldojMod.deployMod",
+    "onCommand:noldojMod.addElement"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test test/extension.test.js",
+    "package-vsix": "npx @vscode/vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "noldojMod.createMod",
+        "title": "NoldOJ Mod: 创建新 Mod 项目 (Scaffold)"
+      },
+      {
+        "command": "noldojMod.validateMod",
+        "title": "NoldOJ Mod: 校验清单与命名空间隔离"
+      },
+      {
+        "command": "noldojMod.packageMod",
+        "title": "NoldOJ Mod: 打包为 .nmod 安装包"
+      },
+      {
+        "command": "noldojMod.deployMod",
+        "title": "NoldOJ Mod: 打包并部署到 NoldOJ 服务器"
+      },
+      {
+        "command": "noldojMod.addElement",
+        "title": "NoldOJ Mod: 快速添加元素（接口/钩子/SQLite表/页面/导航）"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "noldoj.mod.json",
+        "url": "./schemas/noldoj.mod.schema.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "javascript",
+        "path": "./snippets/noldoj-mod.json"
+      }
+    ],
+    "configuration": {
+      "title": "NoldOJ Mod Dev",
+      "properties": {
+        "noldojMod.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "目标 NoldOJ 服务器地址（用于一键上传热部署 .nmod）"
+        },
+        "noldojMod.token": {
+          "type": "string",
+          "default": "",
+          "description": "拥有 mod.manage 权限的个人访问令牌（PAT）或 JWT Access Token"
+        }
+      }
+    }
+  }
+}

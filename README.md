@@ -1,22 +1,22 @@
-# noldoj-mod
+# NoldOJ Mod Dev（VSCode 插件）
 
-NoldOJ 内置 Mod 系统（NeoForge 风格、强制独立命名空间隔离）的官方配套开发工具集。
+分支：`vscode-extension`（仓库：`dxxjudges/noldoj-mod`）
 
-## 分支说明
+为 NoldOJ 内置 Mod 系统（NeoForge 风格 + 强制独立命名空间隔离）提供完整的 VSCode 开发体验。
 
-本仓库通过不同分支分别维护两套配套工具：
+## 功能特性
 
-| 分支 | 工具 | 说明 |
-|---|---|---|
-| `studio` | **NoldOJ Mod Studio（类 MCreator Web 制作器）** | 浏览器内可视化管理 Mod 元素（SQLite 表、后端接口、后端事件钩子、前端页面、导航栏、命名空间权限），带积木式流程编排器、代码实时预览、命名空间静态校验、一键导出 `.nmod` 安装包及直连推送安装。 |
-| `vscode-extension` | **NoldOJ Mod Dev（VSCode 插件）** | 提供 `noldoj.mod.json` JSON Schema 补全与校验、NeoForge 风格代码片段、实时命名空间与跨表 SQL 诊断、Mod 脚手架创建、一键打包 `.nmod` 与直传部署到 NoldOJ 服务器。 |
+- **JSON Schema 自动补全与校验**：打开 `noldoj.mod.json` 自动启用字段提示、命名空间正则检查与结构校验；
+- **NeoForge 风格代码片段**：输入 `noldoj-mod-init`、`noldoj-route`、`noldoj-hook`、`noldoj-table`、`noldoj-permission` 一键展开；
+- **SDK 补全与悬浮文档**：输入 `mod.` 或 `noldoj:` 自动提示事件名与 SDK 方法文档；
+- **实时命名空间与 SQL 诊断**：保存文件时自动校验 `namespace === modId`、保留命名空间、页面路径安全，以及扫描 `backend/*.js` 中越权访问非 `mod_<modId>_*` 表的 SQL；
+- **脚手架与快速添加元素**：命令面板支持创建 JSON 或 NeoForge `META-INF/noldoj.mods.toml` 清单 Mod，及快速添加表/页面/导航/权限；
+- **一键打包 `.nmod` 与直传热部署**：零依赖直接打包标准 `.nmod` 安装包，并可配置 `noldojMod.serverUrl` + `noldojMod.token` 一键上传到运行中的 NoldOJ 热加载。
 
-## NoldOJ Mod 命名空间规范速览
+## 本地运行与测试
 
-每个 Mod 必须声明全局唯一且合法的 `modId`（`/^[a-z][a-z0-9_]{1,31}$/`，且 `namespace === modId`）：
+```bash
+npm test
+```
 
-- **后端 API**：`/api/v1/mods/<modId>/*`
-- **前端页面与资源**：`/mods/<modId>/*`（HTML 自动注入 CSP nonce 与 `window.NOLDOJ_MOD`）
-- **SQLite 数据表**：强制前缀 `mod_<modId>_*`（跨表访问核心表或其他 Mod 表会被 `ScopedDB` 拦截）
-- **细粒度权限**：`mod:<modId>:<action>`（自动接入 NoldOJ 细化权限管理目录）
-- **核心事件总线**：`noldoj:judge.after_finish`、`noldoj:submission.before_create`、`noldoj:user.before_login` 等
+在 VSCode 中打开本目录，按 `F5` 即可启动插件调试窗口（Extension Development Host）；打包 `.vsix` 安装包可执行 `npm run package-vsix`。
