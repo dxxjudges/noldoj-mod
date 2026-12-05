@@ -50,9 +50,15 @@ async function deployModArchive(serverUrl, token, archiveBuffer, filename) {
   if (!token) throw new Error('未配置访问令牌 (noldojMod.token)。');
   const form = new FormData();
   form.append('file', new Blob([archiveBuffer]), filename || 'mod.nmod');
+  const originHeader = (() => {
+    try { return new URL(base).origin; } catch { return base; }
+  })();
   const res = await fetch(`${base}/api/v1/mods/upload`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}` },
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Origin: originHeader
+    },
     body: form
   });
   const data = await res.json().catch(() => ({}));
