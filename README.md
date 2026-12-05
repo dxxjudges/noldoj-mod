@@ -1,22 +1,25 @@
-# noldoj-mod
+# NoldOJ Mod Studio（类 MCreator Web 可视化 Mod 制作器）
 
-NoldOJ 内置 Mod 系统（NeoForge 风格、强制独立命名空间隔离）的官方配套开发工具集。
+分支：`studio`（仓库：`dxxjudges/noldoj-mod`）
 
-## 分支说明
+面向 NoldOJ 内置 Mod 系统（NeoForge 风格 + 强制独立命名空间隔离）的零依赖 Web 可视化制作器。
 
-本仓库通过不同分支分别维护两套配套工具：
+## 核心能力
 
-| 分支 | 工具 | 说明 |
-|---|---|---|
-| `studio` | **NoldOJ Mod Studio（类 MCreator Web 制作器）** | 浏览器内可视化管理 Mod 元素（SQLite 表、后端接口、后端事件钩子、前端页面、导航栏、命名空间权限），带积木式流程编排器、代码实时预览、命名空间静态校验、一键导出 `.nmod` 安装包及直连推送安装。 |
-| `vscode-extension` | **NoldOJ Mod Dev（VSCode 插件）** | 提供 `noldoj.mod.json` JSON Schema 补全与校验、NeoForge 风格代码片段、实时命名空间与跨表 SQL 诊断、Mod 脚手架创建、一键打包 `.nmod` 与直传部署到 NoldOJ 服务器。 |
+- **类 MCreator 元素工作区**：一站式可视化创建与编辑 Mod 基本信息、前置依赖（`BEFORE`/`AFTER`）、SQLite 命名空间表（自动前缀 `mod_<modId>_*`）、后端 API 接口（`/api/v1/mods/<modId>/*`）、后端 EventBus 事件钩子、前端页面（`/mods/<modId>/*.html`）、顶部导航栏入口、以及命名空间细粒度权限（`mod:<modId>:*`）。
+- **积木式流程编排器（Procedure Blocks）**：无需手写底层样板代码，直接拼装条件校验、可取消事件拦截（`setCanceled`）、SQLite 增删查统计、站内通知、日志与 JSON 响应积木；同时也支持插入高级自定义 JS 代码块。
+- **实时代码预览与命名空间校验**：右侧实时展示生成的 `noldoj.mod.json`、`backend/index.js` 和 `frontend/*.html`，并实时拦截非法命名空间、表名和路径穿越。
+- **开箱即用模板**：内置「每日签到墙（全功能）」「提交规范护盾（可取消钩子）」「空白 Mod」模板。
+- **纯前端导出 `.nmod` 与一键热部署**：浏览器内零依赖直接打包标准 `.nmod` 安装包下载，也可填写 NoldOJ 地址和令牌一键推送安装并热生效。
 
-## NoldOJ Mod 命名空间规范速览
+## 运行与测试
 
-每个 Mod 必须声明全局唯一且合法的 `modId`（`/^[a-z][a-z0-9_]{1,31}$/`，且 `namespace === modId`）：
+```bash
+# 运行单元测试
+npm test
 
-- **后端 API**：`/api/v1/mods/<modId>/*`
-- **前端页面与资源**：`/mods/<modId>/*`（HTML 自动注入 CSP nonce 与 `window.NOLDOJ_MOD`）
-- **SQLite 数据表**：强制前缀 `mod_<modId>_*`（跨表访问核心表或其他 Mod 表会被 `ScopedDB` 拦截）
-- **细粒度权限**：`mod:<modId>:<action>`（自动接入 NoldOJ 细化权限管理目录）
-- **核心事件总线**：`noldoj:judge.after_finish`、`noldoj:submission.before_create`、`noldoj:user.before_login` 等
+# 启动本地 Web 服务（默认 http://localhost:4173）
+npm start
+```
+
+也可以直接用浏览器打开 `public/index.html` 离线使用。

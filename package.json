@@ -1,0 +1,14 @@
+{
+  "name": "noldoj-mod-studio",
+  "version": "1.0.0",
+  "description": "NoldOJ Mod Studio — 类 MCreator 风格的 Web 可视化 Mod 制作器（支持独立命名空间、SQLite 建表、积木式后端接口与事件钩子编排、前端页面、导航栏与一键导出 .nmod）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/studio.test.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

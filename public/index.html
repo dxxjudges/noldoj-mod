@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoldOJ Mod Studio — 类 MCreator 可视化 Mod 制作器</title>
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span>🧩 NoldOJ Mod Studio</span>
+        <span id="nsPill" class="ns-pill">ns: checkin_wall</span>
+      </div>
+      <div class="toolbar-actions">
+        <select id="templateSelect" class="btn" aria-label="载入模板">
+          <option value="">载入示例模板...</option>
+          <option value="checkin_wall">示例：每日签到墙（全功能）</option>
+          <option value="submit_guard">示例：提交规范护盾（可取消钩子）</option>
+          <option value="blank">空白 Mod 模板</option>
+        </select>
+        <button class="btn" id="btnImportJson">导入工程 JSON</button>
+        <input type="file" id="importJsonInput" accept=".json" style="display:none">
+        <button class="btn" id="btnSaveJson">保存工程 JSON</button>
+        <button class="btn btn-primary" id="btnExportNmod">📦 导出 .nmod 安装包</button>
+        <button class="btn btn-emerald" id="btnOpenDeploy">🚀 推送安装到 NoldOJ</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- 左侧 MCreator 风格元素工作区 -->
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <!-- 中间可视化编辑器与积木流程画布 -->
+      <main class="editor-pane" id="editorPane"></main>
+
+      <!-- 右侧实时代码生成预览与命名空间校验 -->
+      <section class="inspector-pane">
+        <div class="inspector-tabs" id="inspectorTabs"></div>
+        <pre class="code-view" id="codePreview"></pre>
+        <div class="diag-box" id="diagBox"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 推送安装弹窗 -->
+  <div class="modal-backdrop" id="deployModal">
+    <div class="modal">
+      <h3>🚀 一键打包并安装到 NoldOJ</h3>
+      <div class="field">
+        <label>NoldOJ 服务器地址</label>
+        <input id="deployUrl" value="http://localhost:3000" placeholder="http://localhost:3000">
+      </div>
+      <div class="field">
+        <label>管理员令牌（PAT 或 JWT Access Token，需 mod.manage 权限）</label>
+        <input id="deployToken" type="password" placeholder="noldoj_pat_... 或 eyJ...">
+      </div>
+      <p style="font-size:11.5px;color:#94a3b8;margin:0 0 14px;">提示：若跨端口推送，请确保 NoldOJ 的 <code>config/cors.txt</code> 放行当前源，或直接点「导出 .nmod 安装包」再到 NoldOJ 管理面板「模组管理」上传。</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn" id="btnCloseDeploy">取消</button>
+        <button class="btn btn-emerald" id="btnDoDeploy">打包并上传</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/zip.js"></script>
+  <script src="js/compiler.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
