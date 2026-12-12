@@ -140,7 +140,7 @@ my_mod/
 | `description` | `string` | 否 | `""` | 模组简介 |
 | `authors` | `string[]` | 否 | `[]` | 作者列表（也可写单字段 `author`） |
 | `license` | `string` | 否 | `"MIT"` | 开源协议 |
-| `noldojVersion` | `string` | 否 | `">=2.0.0"` | 要求的 NoldOJ 版本范围 |
+| `noldojVersion` | `string` | 否 | `">=2.0.0"` | 要求的 NoldOJ 版本范围（未填时加载器默认 `>=2.0.0`；若使用了 Mixin 等 v3.0.0+ 特性建议显式写 `">=3.0.0"`） |
 | `entry` | `string` | 否 | `"backend/index.js"` | 后端入口脚本路径（相对 Mod 根目录） |
 | `frontendDir` | `string` | 否 | `"frontend"` | 前端静态资源根目录 |
 | `dependencies` | `Dependency[]` | 否 | `[]` | 前置依赖：`modId`、`versionRange`、`mandatory`（默认 `true`）、`ordering`（`AFTER`/`BEFORE`/`NONE`） |
@@ -660,7 +660,7 @@ Mod 页面可以直接引入主站 `/js/tailwind.js` 与 `/js/api.js`：
       "downloadUrl": "packages/checkin_wall-1.0.0.nmod",
       "sha256": "<64位小写SHA-256摘要>",
       "sizeBytes": 8169,
-      "permissions": ["mod:checkin_wall:delete"],
+      "permissions": ["mod:checkin_wall:delete_any"],
       "tables": ["mod_checkin_wall_records"],
       "navItems": ["签到墙"],
       "events": ["noldoj:judge.after_finish"]
@@ -683,7 +683,7 @@ sha256sum packages/checkin_wall-1.0.0.nmod
 
 ## 11. 配套官方开发工具
 
-你可以在 [NoldOJ Mod 中心（nojmod.dxxj.de5.net）](../index.html) 使用智能镜像测速一键下载以下工具：
+你可以在 [NoldOJ Mod 中心（nojmod.dxxj.de5.net）](https://nojmod.dxxj.de5.net/) 使用智能镜像测速一键下载以下工具：
 
 1. **NoldOJ Mod Dev（VSCode 插件，分支 `vscode-extension`）**：提供 `noldoj.mod.json` Schema 补全、代码片段（`noldoj-mod-init` / `noldoj-route` / `noldoj-hook` / `noldoj-table`）、跨命名空间 SQL 静态诊断、脚手架创建、一键打包 `.nmod` 与直传热部署。
 2. **NoldOJ Mod Studio（类 MCreator Web 可视化制作器，分支 `studio`）**：浏览器内零依赖可视化编排数据表、接口、积木式事件钩子、前端页面与权限，实时预览生成源码并一键导出 `.nmod`。
