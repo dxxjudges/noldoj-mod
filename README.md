@@ -27,3 +27,9 @@ NoldOJ 内置 Mod 系统（NeoForge 风格、强制独立命名空间隔离、�
 - **Mixin 注入引擎**：支持 `method`（方法切面 + `CallbackInfo`）、`code`（后端 `.js` 与前端 `.html`/`.js`/`.css` 内存注入）、`bytes`（原始 `Buffer` 字节流补丁，覆盖后端模块、前端资源与 `http:*` 响应），热禁/卸载自动回滚，不修改磁盘源文件。
 
 完整接口参考、代码示例与双源模组商店 `registry.json` 规范请查阅 **[Mod SDK 开发文档](https://nojmod.dxxj.de5.net/sdk/)**。
+
+## 许可证
+
+本项目（含 `main`、`studio`、`vscode-extension` 三个分支）基于 [MIT License](LICENSE) 开源，版权归 NoldOJ 维护者所有。
+
+你可以在保留版权声明与许可声明的前提下，自由使用、修改和分发本项目的代码与文档。
