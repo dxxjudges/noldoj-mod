@@ -20,3 +20,9 @@ npm test
 ```
 
 在 VSCode 中打开本目录，按 `F5` 即可启动插件调试窗口（Extension Development Host）；打包 `.vsix` 安装包可执行 `npm run package-vsix`。
+
+## 许可证
+
+本项目基于 [MIT License](LICENSE) 开源，版权归 NoldOJ 维护者所有。
+
+你可以在保留版权声明与许可声明的前提下，自由使用、修改和分发本项目的代码与文档。
